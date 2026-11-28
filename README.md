@@ -23,10 +23,10 @@
 
 **No signup. No API key. They're just up.**
 
-| 🤖 **[Receivables Agent](https://jorgeed-receivables-agent.hf.space)** | 🔧 **[PdM Pipeline](https://forge-pdm-mlops-958199756179.us-central1.run.app/demo)** |
+| 🤖 **[Receivables Agent](https://github.com/JorgeEd13/receivables-agent)** | 🔧 **[PdM Pipeline](https://github.com/JorgeEd13/forge-pdm-mlops)** |
 |:---|:---|
 | Ask an AI agent about an invoice ledger in plain language. Runs its own **tiny local model** — no key, no quota. | Score live machine telemetry for failure risk. Runs on **managed cloud** (Cloud Run + Neon) at **$0**. |
-| [jorgeed-receivables-agent.hf.space](https://jorgeed-receivables-agent.hf.space) | [forge-pdm-mlops…/demo](https://forge-pdm-mlops-958199756179.us-central1.run.app/demo) |
+| [jorgeed-receivables-agent.hf.space](https://jorgeed-receivables-agent.hf.space) | [forge-pdm-mlops…/demo](https://jorgeed-forge-pdm-mlops.hf.space/demo) |
 
 </div>
 
@@ -89,7 +89,7 @@ The last two are a **pair**: a synthetic-telemetry *data engine*, and the *ML-in
 
 ---
 
-### 🔧 [forge-pdm-mlops](https://github.com/JorgeEd13/forge-pdm-mlops) · **[▶ try it live](https://forge-pdm-mlops-958199756179.us-central1.run.app/demo)**
+### 🔧 [forge-pdm-mlops](https://github.com/JorgeEd13/forge-pdm-mlops) · **[▶ try it live](https://jorgeed-forge-pdm-mlops.hf.space/demo)**
 
 **A complete MLOps spine** — train → registry → serve → drift → retrain → cloud, running end to end.
 
