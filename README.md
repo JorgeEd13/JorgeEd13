@@ -25,7 +25,7 @@
 
 | 🤖 **[Receivables Agent](https://github.com/JorgeEd13/receivables-agent)** | 🔧 **[PdM Pipeline](https://github.com/JorgeEd13/forge-pdm-mlops)** |
 |:---|:---|
-| Ask an AI agent about an invoice ledger in plain language. Runs its own **tiny local model** — no key, no quota. | Score live machine telemetry for failure risk. Runs on **managed cloud** (Cloud Run + Neon) at **$0**. |
+| Ask an AI agent about an invoice ledger in plain language. Runs its own **tiny local model** — no key, no quota. | Score live machine telemetry for failure risk. Hosted free on Hugging Face — the first load can take ~1 min. |
 | [jorgeed-receivables-agent.hf.space](https://jorgeed-receivables-agent.hf.space) | [forge-pdm-mlops…/demo](https://jorgeed-forge-pdm-mlops.hf.space/demo) |
 
 </div>
@@ -36,13 +36,13 @@
 
 I'm an **AI & Data Engineer** in Pernambuco, Brazil. I build systems that run the full distance — raw ingestion to production AI — with a bias for things non-technical users can actually operate.
 
-My flagship is a **conversational ReAct agent** (LangGraph) that lets non-technical users query a real fleet database in plain language: governed text-to-SQL, RAG, and GPS anomaly detection behind one authenticated API, on cloud or fully-local models. Underneath it is real data engineering — multi-GB DuckDB stores fed by concurrent ingestion — and a collection-coverage / route-optimization stack over OpenStreetMap that's the part of my work I'd call specialist-grade.
+My flagship is a **conversational ReAct agent** (LangGraph) that lets non-technical users query a real fleet database in plain language: governed text-to-SQL, RAG, and GPS anomaly detection behind one authenticated API, on cloud or fully-local models. Underneath it is real data engineering — multi-GB DuckDB stores fed by concurrent ingestion — and a collection-coverage / route-optimization stack over OpenStreetMap that's the part of my work I'd call specialist-grade. **That flagship and the geospatial work are employer-confidential and cannot be verified from this profile** — what you can check is the public showcase below, which reimplements the same engineering clean-room on synthetic data.
 
 - 🤖 **AI agents & RAG** — governed text-to-SQL, dual cloud/local providers, an MCP server for agent-native tooling
-- 🔧 **ML in production** — a full MLOps spine: train → registry → serve → drift → retrain, live on managed cloud
-- 📊 **Data engineering at scale** — multi-GB DuckDB, 100K+ GPS records/day, hardware-aware concurrent ingestion
-- 🗺️ **Geospatial & optimization** — 4-state coverage modeling and 2-opt TSP routing over OpenStreetMap
-- 🎨 **Frontend (React / JS / CSS)** — a genuine second axis: authored control libraries, hand-built SVG dataviz
+- 🔧 **ML in production** — a full MLOps spine: train → registry → serve → drift → retrain, live on managed cloud (public, on synthetic data — see forge-pdm-mlops)
+- 📊 **Data engineering at scale** — multi-GB DuckDB, 100K+ GPS records/day, hardware-aware concurrent ingestion (private work — not verifiable from this profile)
+- 🗺️ **Geospatial & optimization** — 4-state coverage modeling and 2-opt TSP routing over OpenStreetMap (private work — not verifiable from this profile)
+- 🎨 **Frontend (React / JS / CSS)** — a second axis I actually work in; the public evidence here is one chat UI, the control libraries and hand-built SVG dataviz are in private repos
 - 🌍 Open to **remote roles** (Brazil & international)
 
 ---
@@ -80,8 +80,8 @@ The last two are a **pair**: a synthetic-telemetry *data engine*, and the *ML-in
 
 **A shipped AI agent** — ask an invoice ledger questions in plain language, get answers backed by live SQL.
 
-- 🛡️ **Governed text-to-SQL** — defense-in-depth (read-only connection **+** allow/deny-list), plus RAG over a collections-policy corpus.
-- 🧩 **Makes a 0.5B model tool-call reliably** — tiny models fail native tool-calling. I measured it, then grammar-constrained the reply to the tool schema: **1/5 → 5/5**.
+- 🛡️ **Governed text-to-SQL** — the query is validated against **DuckDB's own parser** (not a regex), so the validator and the executor cannot disagree; plus a read-only connection with external access disabled. Hardened after an adversarial review broke the previous version — the attacks are in the repo as tests.
+- 🧩 **Makes a 0.5B model tool-call reliably** — tiny models fail native tool-calling. I grammar-constrained the reply to the tool schema: **1/5 → 5/5 on 5 golden questions** (n=5, single run — a demonstration, not a measurement).
 - ⚡ **Caches the *plan*, never the answer** — repeat questions reuse validated tool calls, but the SQL **re-executes live**, so the number is always current.
 - ⚙️ **AI-native** — an **MCP server**, a Claude Code skill, and a `CLAUDE.md`: operable by coding agents, not just humans.
 
@@ -93,10 +93,10 @@ The last two are a **pair**: a synthetic-telemetry *data engine*, and the *ML-in
 
 **A complete MLOps spine** — train → registry → serve → drift → retrain → cloud, running end to end.
 
-- 🚦 **A worse model cannot reach production** — metric-gated promotion + rollback, asserted by test. Auto-retrain routes through the **same gate**, so it can never mean *auto-degrade*.
+- 🚦 **A model that scores worse cannot reach production** — metric-gated promotion + rollback, asserted by test. Auto-retrain routes through the **same gate**, so it can never mean *auto-degrade*. (One metric, one grouped split of ~27 units — the mechanism is the point, not the statistical power.)
 - 🐛 **The bug was in the data, not the model** — the classifier scored 0.55 (chance). Rather than tune it, I measured *why*, traced it upstream, and fixed it there → **0.82 ROC-AUC**.
 - 🧭 **Then I measured that 0.82 is the *data's* ceiling** — three probes converged; one **refuted my own hypothesis** and I reported it anyway. Knowing the ceiling is the license to stop optimizing.
-- 🌩️ **Operated on managed cloud, not just containerized** — Cloud Run + managed Postgres (Neon) at **$0**, every prediction logged to the managed DB and read back.
+- 🌩️ **Operated on managed cloud, not just containerized** — Cloud Run + managed Postgres (Neon) at **$0**, every prediction logged to the managed DB and read back; the infra is codified in **Terraform**.
 - 🏗️ **The infrastructure is code, adopted from a live deploy** — the managed stack (API service, a **separate worker job**, registry, secrets, IAM) is defined in **Terraform**, imported from the running system until `plan` came back clean. Writing the IAM down is what proved the permission model was *wrong*.
 
 `MLflow · LightGBM · Optuna · PyTorch · Evidently · Prefect · FastAPI · Docker · Cloud Run · Postgres (Neon)`
@@ -109,7 +109,7 @@ The last two are a **pair**: a synthetic-telemetry *data engine*, and the *ML-in
 
 - 📐 **Grounded, not faked** — signals modeled on the public **SAE J1939** standard (real SPNs, units, ranges); climates and road roughness pinned to cited public sources.
 - 🧩 **The realism most synthetic CAN data skips** — capability is **gated by model-year era**: a signal an old bus never reported is `NULL`, *not* zero. Failures **degrade progressively** toward the event.
-- 🔌 **Down to the wire** — a from-scratch **J1939 frame encoder/decoder** powers fault injection at the transport layer: corruption and truncation written into the *bytes*, decoded back as a receiver would see them.
+- 🔌 **Down to the bytes** — a from-scratch **J1939 frame encoder/decoder** powers fault injection at the transport layer: corruption and truncation written into the *bytes*, decoded back as a receiver would see them. Scoped honestly: byte-aligned fields, one frame per signal — not the full per-PGN multi-SPN packing of a real bus.
 - 🎲 **Byte-identical from config + seed.** 135 offline tests, ADR-documented.
 
 `Python · NumPy · pandas · Parquet · DuckDB · SAE J1939 · pytest`
@@ -123,7 +123,7 @@ The last two are a **pair**: a synthetic-telemetry *data engine*, and the *ML-in
 - 🖥️ **17 self-registering, fault-isolated collectors** — CPU, RAM modules, GPU, SMBIOS, disks with **SMART**, monitors decoded from **EDID**. A new probe is one module, zero changes elsewhere.
 - 🔒 **A second, scoped binary whose spec *excludes* 12 of those collectors** — it answers "can this machine run a local AI model?" and **cannot** read network addresses or serial numbers, which is a property of the artifact rather than a claim about how it was invoked.
 - 📦 **One binary per OS** — PyInstaller, shipped by a tag-triggered Actions release whose per-OS smoke test **fails the build if a collector is lost in the freeze**.
-- 🧪 **Standard-library only** (psutil the single runtime dependency), **307 offline tests**, CI green on Windows/Linux × Python 3.9–3.13.
+- 🧪 **Standard-library only** (psutil the single runtime dependency), **317 offline tests**, CI green on Windows/Linux × Python 3.9–3.13.
 
 `Python · PyInstaller · GitHub Actions · psutil · pytest · stdlib-only`
 
